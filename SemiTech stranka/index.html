@@ -36,10 +36,41 @@
           </ul>
         </nav>
 
-        <div class="lang-switch" role="group" aria-label="Language switch">
-          <button type="button" data-lang="sk" class="lang-btn active">SK</button>
-          <button type="button" data-lang="cs" class="lang-btn">CZ</button>
-          <button type="button" data-lang="en" class="lang-btn">EN</button>
+        <div class="lang-switch" id="lang-switch">
+          <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Language switch">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current" id="lang-current">SK</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="lang-menu" id="lang-menu" role="menu" aria-label="Select language">
+            <button type="button" role="menuitemradio" aria-checked="true" data-lang="sk" data-code="SK" class="lang-option active">
+              <span class="lang-code-badge">SK</span>
+              <span class="lang-name">Slovenčina</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="cs" data-code="CZ" class="lang-option">
+              <span class="lang-code-badge">CZ</span>
+              <span class="lang-name">Čeština</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="en" data-code="EN" class="lang-option">
+              <span class="lang-code-badge">EN</span>
+              <span class="lang-name">English</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </header>

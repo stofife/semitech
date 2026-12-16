@@ -775,8 +775,14 @@
     document.querySelectorAll(".slide-dots button").forEach(function (el, i) {
       el.setAttribute("aria-label", t("slide.dot") + " " + (i + 1));
     });
-    document.querySelectorAll(".lang-btn").forEach(function (btn) {
-      btn.classList.toggle("active", btn.getAttribute("data-lang") === state.lang);
+    var langCurrent = document.getElementById("lang-current");
+    document.querySelectorAll(".lang-option").forEach(function (btn) {
+      var isActive = btn.getAttribute("data-lang") === state.lang;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-checked", isActive ? "true" : "false");
+      if (isActive && langCurrent) {
+        langCurrent.textContent = btn.getAttribute("data-code") || state.lang.toUpperCase();
+      }
     });
 
     renderCategoryTabs();
@@ -1032,12 +1038,44 @@
   }
 
   function initLangSwitch() {
-    document.querySelectorAll(".lang-btn").forEach(function (btn) {
+    var switcher = document.getElementById("lang-switch");
+    var trigger = document.getElementById("lang-trigger");
+    if (!switcher || !trigger) return;
+
+    function closeLangMenu() {
+      switcher.classList.remove("open");
+      trigger.setAttribute("aria-expanded", "false");
+    }
+
+    function toggleLangMenu() {
+      var isOpen = switcher.classList.toggle("open");
+      trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+
+    trigger.addEventListener("click", function (event) {
+      event.stopPropagation();
+      toggleLangMenu();
+    });
+
+    switcher.querySelectorAll(".lang-option").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.lang = btn.getAttribute("data-lang");
         localStorage.setItem("semitechLang", state.lang);
         applyLanguage();
+        closeLangMenu();
       });
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!switcher.contains(event.target)) {
+        closeLangMenu();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeLangMenu();
+      }
     });
   }
 
