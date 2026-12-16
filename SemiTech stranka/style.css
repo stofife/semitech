@@ -444,6 +444,11 @@ nav ul li a:focus-visible::after {
 }
 
 /* ==================== SECTIONS ==================== */
+section[id],
+footer[id] {
+  scroll-margin-top: 84px;
+}
+
 .section {
   padding: 76px 0;
 }

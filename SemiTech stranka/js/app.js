@@ -845,12 +845,41 @@
   }
 
   /* ==================== NAVIGATION & INTERACTIONS ==================== */
+  function normalizePathname(pathname) {
+    var p = (pathname || "/").replace(/\/index\.html$/i, "/");
+    return p || "/";
+  }
+
+  function scrollToPageTarget(hash) {
+    if (!hash || hash === "#" || hash === "#top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      try {
+        if (window.location.hash) {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+      } catch (_) {}
+      return true;
+    }
+
+    var targetId = hash.slice(1);
+    var target = document.getElementById(targetId);
+    if (!target) return false;
+
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    try {
+      if (window.location.hash !== hash) {
+        history.pushState(null, "", hash);
+      }
+    } catch (_) {}
+    return true;
+  }
+
   function initNavigation() {
     var nav = document.querySelector("header nav");
-    if (!nav) return;
-    var toggle = nav.querySelector(".nav-toggle");
+    var toggle = nav ? nav.querySelector(".nav-toggle") : null;
 
     function closeNav() {
+      if (!nav) return;
       nav.classList.remove("nav-open");
       if (toggle) toggle.setAttribute("aria-expanded", "false");
     }
@@ -862,12 +891,34 @@
       });
     }
 
-    nav.querySelectorAll("ul a").forEach(function (link) {
-      link.addEventListener("click", closeNav);
+    document.querySelectorAll("header a, a[href^='#']").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        var href = link.getAttribute("href");
+        if (!href || href.indexOf("mailto:") === 0 || href.indexOf("tel:") === 0) return;
+
+        var url;
+        try {
+          url = new URL(href, window.location.href);
+        } catch (_) {
+          return;
+        }
+
+        var samePage =
+          url.origin === window.location.origin &&
+          normalizePathname(url.pathname) === normalizePathname(window.location.pathname);
+
+        if (samePage) {
+          var handled = scrollToPageTarget(url.hash);
+          if (handled) {
+            event.preventDefault();
+          }
+        }
+        closeNav();
+      });
     });
 
     document.addEventListener("click", function (event) {
-      if (!nav.contains(event.target)) closeNav();
+      if (nav && !nav.contains(event.target)) closeNav();
     });
   }
 
