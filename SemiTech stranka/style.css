@@ -44,6 +44,12 @@ img {
   display: block;
 }
 
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
 a {
   color: inherit;
 }
@@ -1718,6 +1724,7 @@ footer {
 .modal-pdf {
   max-width: 1180px;
   height: 90vh;
+  height: 90dvh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1842,8 +1849,13 @@ footer {
 @media (max-width: 920px) {
   .header-inner {
     flex-wrap: wrap;
-    padding-top: 12px;
-    padding-bottom: 12px;
+    min-height: 66px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    gap: 12px;
+  }
+  .logo img {
+    height: 40px;
   }
   nav {
     order: 3;
@@ -1852,12 +1864,15 @@ footer {
   }
   .nav-toggle {
     display: flex;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
     position: absolute;
     top: -48px;
     right: 0;
   }
   .lang-switch {
-    margin-right: 48px;
+    margin-right: 52px;
   }
   nav ul {
     display: none;
@@ -1865,10 +1880,11 @@ footer {
     align-items: stretch;
     gap: 4px;
     width: 100%;
-    padding: 12px;
+    padding: 10px;
     background: var(--white);
     border-radius: var(--radius-md);
     border: 1px solid var(--slate-200);
+    box-shadow: var(--shadow-md);
     margin-top: 8px;
   }
   nav.nav-open ul {
@@ -1876,17 +1892,27 @@ footer {
   }
   nav ul li a {
     display: block;
-    padding: 9px 12px;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+  }
+  nav ul li a::after {
+    display: none;
+  }
+  nav ul li a:hover,
+  nav ul li a:focus-visible {
+    background: var(--sky-50);
   }
   .banner-kategorie {
     grid-template-columns: repeat(2, 1fr);
   }
   .banner-polozka {
-    height: 230px;
+    height: 220px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   }
   .about-grid {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
   .modal-header-grid {
     grid-template-columns: 1fr;
@@ -1897,15 +1923,115 @@ footer {
   .container {
     padding: 0 16px;
   }
-  .hero {
-    padding: 52px 0 60px;
+  .header-inner {
+    min-height: 62px;
   }
+  .logo img {
+    height: 36px;
+  }
+  .nav-toggle {
+    top: -46px;
+  }
+  .lang-trigger {
+    padding: 6px 10px 6px 9px;
+  }
+  .lang-menu {
+    right: -40px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 40px 0 48px;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    padding: 5px 12px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
+    margin-bottom: 14px;
+  }
+  .hero-subtitle {
+    font-size: 0.96rem;
+    margin-bottom: 22px;
+  }
+  .hero-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hero-actions a {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  /* 2x2 compact category banner */
   .banner-kategorie {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
   .banner-polozka {
-    height: 190px;
+    height: 155px;
+    padding: 14px;
+  }
+  .banner-polozka:nth-child(2n) {
     border-right: none;
+  }
+  .banner-label strong {
+    font-size: 0.95rem;
+  }
+  .banner-label small {
+    font-size: 0.74rem;
+    line-height: 1.3;
+  }
+
+  /* Sections & About */
+  section[id],
+  footer[id] {
+    scroll-margin-top: 70px;
+  }
+  .section {
+    padding: 48px 0;
+  }
+  .section-header {
+    margin-bottom: 28px;
+  }
+  .section-sub {
+    font-size: 0.92rem;
+  }
+  .stat-card {
+    padding: 14px 16px;
+  }
+  .stat-card strong {
+    font-size: 1.25rem;
+  }
+
+  /* Product Showcase: horizontal scrollable tabs + iOS-safe 16px search */
+  .showcase-toolbar {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .category-tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 2px 16px 6px;
+    gap: 8px;
+  }
+  .category-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .cat-tab {
+    flex: 0 0 auto;
+    padding: 9px 14px;
+    font-size: 0.84rem;
+    min-height: 40px;
+  }
+  #product-search {
+    font-size: 16px;
+    padding: 11px 16px 11px 40px;
   }
   .product-grid,
   .toc-grid,
@@ -1913,11 +2039,240 @@ footer {
   .form-row-2 {
     grid-template-columns: 1fr;
   }
-  .inquiry-card {
-    padding: 20px;
+  .product-grid {
+    gap: 16px;
   }
+  .product-media {
+    height: 190px;
+  }
+  .product-body {
+    padding: 16px;
+  }
+  .product-actions .btn-outline,
+  .product-actions .btn-add {
+    min-height: 42px;
+    font-size: 0.84rem;
+    padding: 9px 10px;
+  }
+
+  /* Flo-Blast Catalogue */
+  .catalogue-feature {
+    padding: 18px;
+    gap: 22px;
+    border-radius: var(--radius-md);
+    margin-bottom: 32px;
+  }
+  .catalogue-toc-col h3 {
+    font-size: 1.2rem;
+  }
+  .toc-row {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+  .air-table {
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .air-table th,
+  .air-table td {
+    padding: 10px 12px;
+  }
+
+  /* Slideshow */
+  .slides {
+    height: min(300px, 50vh);
+  }
+  .slide {
+    padding: 10px;
+  }
+  .slide-prev,
+  .slide-next {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+  .slide-prev { left: 10px; }
+  .slide-next { right: 10px; }
   .slide-footer {
     flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  .slide-caption {
+    font-size: 0.84rem;
+  }
+  .slide-dots {
+    gap: 10px;
+  }
+  .slide-dots button {
+    width: 11px;
+    height: 11px;
+  }
+
+  /* Inquiry Form & Contact Panel */
+  .inquiry-grid {
+    gap: 20px;
+  }
+  .contact-panel {
+    padding: 20px;
+    gap: 16px;
+    border-radius: var(--radius-md);
+  }
+  .inquiry-card {
+    padding: 20px 16px;
+    border-radius: var(--radius-md);
+    gap: 15px;
+  }
+  .inquiry-card input[type="text"],
+  .inquiry-card input[type="email"],
+  .inquiry-card input[type="tel"],
+  .inquiry-card textarea {
+    font-size: 16px;
+    padding: 11px 12px;
+  }
+  .interest-chip {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    min-height: 38px;
+  }
+  .selected-item {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .selected-item-info {
+    flex: 1 1 100%;
+  }
+  .selected-item-name {
+    white-space: normal;
+  }
+  .selected-item-controls {
+    margin-left: auto;
+    gap: 6px;
+  }
+  .qty-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+  }
+  .status-actions {
+    flex-direction: column;
+  }
+  .status-actions .btn-primary,
+  .status-actions .btn-outline {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* Footer */
+  footer {
+    padding: 28px 0;
+  }
+  .footer-inner {
+    flex-direction: column;
     align-items: flex-start;
+    gap: 14px;
+  }
+  .footer-brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .footer-contacts {
+    gap: 8px 12px;
+    font-size: 0.86rem;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    padding: 10px;
+    align-items: flex-end;
+  }
+  .modal-dialog {
+    max-height: 92dvh;
+    border-radius: 16px;
+  }
+  .modal-product {
+    padding: 18px 16px 20px;
+  }
+  .modal-close {
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+  }
+  .modal-header-grid {
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .modal-main-img {
+    height: 200px;
+  }
+  .modal-info h3 {
+    font-size: 1.15rem;
+    padding-right: 42px;
+  }
+  .modal-cta-row {
+    flex-direction: column;
+  }
+  .modal-cta-row button {
+    width: 100%;
+    min-height: 44px;
+  }
+  .spec-table {
+    font-size: 0.82rem;
+  }
+  .spec-table th,
+  .spec-table td {
+    padding: 9px 10px;
+  }
+  .btn-mini-add {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+  .modal-pdf {
+    height: 92dvh;
+  }
+  .pdf-modal-bar {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .pdf-modal-bar strong {
+    font-size: 0.88rem;
+    flex: 1 1 100%;
+  }
+  .pdf-modal-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* Floating Inquiry Pill & Toast */
+  .inquiry-fab {
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    padding: 11px 16px;
+    font-size: 0.88rem;
+  }
+  .toast {
+    max-width: calc(100vw - 28px);
+    width: max-content;
+    border-radius: 14px;
+    padding: 11px 16px;
+    font-size: 0.84rem;
+    text-align: center;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 360px) {
+  .banner-kategorie {
+    grid-template-columns: 1fr;
+  }
+  .banner-polozka {
+    height: 140px;
+    border-right: none;
   }
 }
