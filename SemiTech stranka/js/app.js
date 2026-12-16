@@ -845,6 +845,53 @@
   }
 
   /* ==================== NAVIGATION & INTERACTIONS ==================== */
+  var activeScrollFrame = null;
+
+  function cancelSmoothScroll() {
+    if (activeScrollFrame !== null) {
+      cancelAnimationFrame(activeScrollFrame);
+      activeScrollFrame = null;
+    }
+  }
+
+  function animateScrollTo(targetY, duration) {
+    cancelSmoothScroll();
+
+    var startY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    var endY = Math.max(0, Math.min(targetY, maxScroll));
+    var distance = endY - startY;
+
+    if (Math.abs(distance) < 1) {
+      window.scrollTo({ top: endY, behavior: "instant" });
+      return;
+    }
+
+    var totalDuration = duration || Math.min(850, Math.max(420, Math.abs(distance) * 0.45));
+    var startTime = null;
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function step(timestamp) {
+      if (startTime === null) startTime = timestamp;
+      var elapsed = timestamp - startTime;
+      var progress = Math.min(elapsed / totalDuration, 1);
+      var currentY = startY + distance * easeInOutCubic(progress);
+
+      window.scrollTo({ top: currentY, behavior: "instant" });
+
+      if (progress < 1) {
+        activeScrollFrame = requestAnimationFrame(step);
+      } else {
+        activeScrollFrame = null;
+      }
+    }
+
+    activeScrollFrame = requestAnimationFrame(step);
+  }
+
   function normalizePathname(pathname) {
     var p = (pathname || "/").replace(/\/index\.html$/i, "/");
     return p || "/";
@@ -852,7 +899,7 @@
 
   function scrollToPageTarget(hash) {
     if (!hash || hash === "#" || hash === "#top") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      animateScrollTo(0);
       try {
         if (window.location.hash) {
           history.replaceState(null, "", window.location.pathname + window.location.search);
@@ -865,7 +912,11 @@
     var target = document.getElementById(targetId);
     if (!target) return false;
 
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    var header = document.querySelector("header");
+    var headerOffset = header ? header.offsetHeight + 12 : 84;
+    var targetY = target.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - headerOffset;
+
+    animateScrollTo(targetY);
     try {
       if (window.location.hash !== hash) {
         history.pushState(null, "", hash);
@@ -877,6 +928,9 @@
   function initNavigation() {
     var nav = document.querySelector("header nav");
     var toggle = nav ? nav.querySelector(".nav-toggle") : null;
+
+    window.addEventListener("wheel", cancelSmoothScroll, { passive: true });
+    window.addEventListener("touchstart", cancelSmoothScroll, { passive: true });
 
     function closeNav() {
       if (!nav) return;
@@ -931,8 +985,7 @@
           renderCategoryTabs();
           renderProducts();
         }
-        var section = document.getElementById("produkty");
-        if (section) section.scrollIntoView({ behavior: "smooth" });
+        scrollToPageTarget("#produkty");
       });
     });
   }
