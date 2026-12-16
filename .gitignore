@@ -1,0 +1,11 @@
+# Large archives and raw USB source dump (web-ready copies live in SemiTech stranka/)
+*.rar
+*.zip
+FLOBLAST USB - 2026/
+
+# OS and editor noise
+desktop.ini
+Thumbs.db
+.DS_Store
+__pycache__/
+*.pyc

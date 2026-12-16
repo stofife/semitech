@@ -1,0 +1,578 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: rgb(175, 208, 255);
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+#obal {
+  width: 100%;
+  height: auto;
+  overflow-x: hidden;
+}
+
+#banner {
+  width: 100%;
+  height: auto;
+  background-color: #496bb2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner-kategorie {
+  width: 100%;
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.banner-polozka {
+  width: 100%;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px dashed rgba(255, 255, 255, 0.6);
+  color: #fff;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.banner-polozka:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+  border-color: rgba(255, 255, 255, 0.95);
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.banner-zariadenia {
+  background-image: url(img/odevy.jpg);
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: #2b3d5c;
+  border-style: solid;
+  align-items: flex-end;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-size 0.4s ease;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.banner-zariadenia:hover {
+  background-size: 115% auto;
+}
+
+.banner-haly {
+  background-image: url(img/kolaz-otrysk-kabiny.png);
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: #2b3d5c;
+  border-style: solid;
+  align-items: flex-end;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-size 0.4s ease;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.banner-odevy {
+  background-image: url(img/kolaz-safety.png);
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: #2b3d5c;
+  border-style: solid;
+  align-items: flex-end;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-size 0.4s ease;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.banner-haly:hover {
+  background-size: 115% auto;
+}
+
+.logo {
+  width: 30%;
+  height: auto;
+}
+
+.logo img {
+  width: 50%;
+  height: auto;
+}
+
+.logo-tilt {
+  filter:
+    drop-shadow(1px 1px 0 rgba(15, 23, 42, 0.85))
+    drop-shadow(2px 2px 0 rgba(15, 23, 42, 0.75))
+    drop-shadow(3px 3px 0 rgba(15, 23, 42, 0.65))
+    drop-shadow(4px 4px 0 rgba(15, 23, 42, 0.55))
+    drop-shadow(5px 5px 0 rgba(15, 23, 42, 0.45))
+    drop-shadow(6px 6px 0 rgba(15, 23, 42, 0.35));
+}
+
+header {
+  width: 100%;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgb(175, 208, 255);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+nav {
+  width: 50%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #223;
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.nav-open .nav-toggle span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-open .nav-toggle span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-open .nav-toggle span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.lang-switch {
+  width: 20%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang-btn {
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  color: #223;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.lang-btn:hover {
+  border-color: #496bb2;
+}
+
+.lang-btn.active {
+  background: #496bb2;
+  border-color: #496bb2;
+  color: #fff;
+}
+
+nav ul {
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li a {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  font-size: 16pt;
+  color: #1c2a4a;
+  padding: 6px 2px;
+  transition: color 0.2s ease;
+}
+
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: #496bb2;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+nav ul li a:hover,
+nav ul li a:focus-visible {
+  color: #496bb2;
+}
+
+nav ul li a:hover::after,
+nav ul li a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+#galeria {
+  width: 100%;
+  padding: 40px 5%;
+  text-align: center;
+}
+
+#galeria h2 {
+  margin-bottom: 20px;
+}
+
+.slideshow {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.slides {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1067 / 1600;
+  max-height: 80vh;
+  background: transparent;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide-prev,
+.slide-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.slide-prev {
+  left: 10px;
+}
+
+.slide-next {
+  right: 10px;
+}
+
+.slide-prev:hover,
+.slide-next:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.slide-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.slide-dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  padding: 0;
+}
+
+.slide-dots button.active {
+  background: #fff;
+}
+
+#formular {
+  width: 100%;
+  height: 850px;
+  background-color: #496bb2;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center
+}
+
+form {
+  background-color: #fff;
+  padding: 25px 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px
+}
+
+form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+form label {
+  display: block;
+  font-weight: bold;
+  color: #555;
+}
+
+form input,
+form textarea,
+form select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1em;
+  font-family: inherit;
+}
+
+form textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+  border-color: #F57E20;
+  outline: none;
+}
+
+form button {
+  width: 100%;
+  padding: 12px;
+  background-color: #F57E20;
+  color: white;
+  font-size: 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+form button:hover {
+  background-color: #F57E20;
+}
+
+form input[type="file"] {
+  padding: 5px;
+}
+
+
+
+#onas {
+  width: 100%;
+  height: auto;
+  padding: 0px 0%;
+}
+
+#onas p {
+  max-width: 90%;
+  margin: 0 auto;
+  text-align: justify;
+}
+
+
+
+
+footer {
+  width: 100%;
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 5%;
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+  header {
+    height: auto;
+    flex-direction: column;
+    padding: 15px 0;
+  }
+
+  .logo {
+    width: 60%;
+    margin: 0 auto 10px;
+  }
+
+  .logo img {
+    width: 60%;
+    margin: 0 auto;
+    display: block;
+  }
+
+  nav {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .lang-switch {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  nav ul {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    padding: 12px 0;
+    margin-top: 10px;
+  }
+
+  nav.nav-open ul {
+    display: flex;
+  }
+
+  nav ul li a {
+    font-size: 14pt;
+  }
+
+  #banner {
+    padding: 30px 0;
+  }
+
+  .banner-kategorie {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .banner-polozka {
+    height: 220px;
+    font-size: 1rem;
+  }
+
+  #formular {
+    height: auto;
+    padding: 40px 5%;
+  }
+
+  form {
+    max-width: 100%;
+  }
+}
+
+/* Phones */
+@media (max-width: 576px) {
+  .logo {
+    width: 80%;
+  }
+
+  .logo img {
+    width: 70%;
+  }
+
+  nav ul li a {
+    font-size: 13pt;
+  }
+
+  #banner {
+    padding: 20px 0;
+  }
+
+  .banner-kategorie {
+    grid-template-columns: 1fr;
+    padding: 20px 5%;
+  }
+
+  .banner-polozka {
+    height: 160px;
+  }
+
+  .slide-prev,
+  .slide-next {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+
+  #onas {
+    min-height: auto;
+    padding: 12px 5%;
+  }
+
+  #onas h1 {
+    font-size: 1.6rem;
+  }
+
+  form {
+    padding: 20px;
+  }
+
+  footer p {
+    font-size: 0.95rem;
+  }
+}

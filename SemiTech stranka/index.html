@@ -1,0 +1,287 @@
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SemiTech</title>
+  <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+  <div id="obal">
+
+    <header>
+      <div class="logo"><img src="img/logo-semitech-final.png" alt="logo" class="logo-tilt"></div>
+      <div class="lang-switch">
+        <button type="button" data-lang="sk" class="lang-btn active">SK</button>
+        <button type="button" data-lang="cs" class="lang-btn">CZ</button>
+        <button type="button" data-lang="en" class="lang-btn">EN</button>
+      </div>
+      
+      <nav>
+        <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home">Domov</a></li>
+          <li><a href="#banner" data-i18n="nav.produkty">Produkty</a></li>
+          <li><a href="#banner" data-i18n="nav.akcie">Akcie</a></li>
+          <li><a href="#footer" data-i18n="nav.kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </header>
+    <div id="onas">
+      <p data-i18n="onas.text">Firma Semi s.r.o. ponúka široký sortiment mobilných tlakových nádob
+        pre otryskávanie, lakovacie stroje a zaridenia pre metalizáciu.
+        V našej ponuke nájdete kompresory, spojky, hadice a ostratný potrebný
+        materiál pre úpravu stlačeného vzduchu.
+        Zabezpečujeme kompletné vybavanie pre pieskovačov, ochranu
+        dýchacích ciest a hlavy. Uhlíkové filtre Clemco, masky Panorama
+        zabezpečujú najvýšší komfort a ochranu pracovníka. Otryskávacie
+        tlakové nádoby, hadice, ochranné masky,trysky a kožené overaly sú
+        dodávané od renomovaných europských výrobcov.
+        Našou snahou je dodávať pre našich zákazníkov kvalitné náhradné
+        diely pre otryskávanie a lakovanie v dobrom pomere ceny k životnosti
+        a technických parametrov a pomáhať znižovať výrobné náklady.</p>
+    </div>
+    <div id="banner">
+      <div class="banner-kategorie">
+        <div class="banner-polozka banner-zariadenia" data-i18n="banner.zariadenia">Otryskávacie zariadenia</div>
+        <div class="banner-polozka banner-haly" data-i18n="banner.haly">Otryskávacie haly a kabínky</div>
+        <div class="banner-polozka" data-i18n="banner.abrazivo">Abrazívo - abrazívne materiály</div>
+        <div class="banner-polozka banner-odevy" data-i18n="banner.masky">Ochranné masky a odevy</div>
+      </div>
+    </div>
+    <main>
+      <section id="galeria">
+        <h2 data-i18n="galeria.heading">Galéria</h2>
+        <div class="slideshow">
+          <div class="slides">
+            <img src="img/galeria/semitech-zariadenie-1.png" class="slide active"
+              data-i18n-alt="gallery.alt_zariadenie" alt="SemiTech otryskávacie zariadenie s príslušenstvom">
+            <img src="img/galeria/semitech-trysky.jpg" class="slide"
+              data-i18n-alt="gallery.alt_trysky" alt="SemiTech sada trysiek">
+            <img src="img/galeria/semitech-nadoba.png" class="slide"
+              data-i18n-alt="gallery.alt_nadoba" alt="SemiTech tlaková nádoba na otryskávanie">
+            <img src="img/galeria/semitech-filter-maska.jpg" class="slide"
+              data-i18n-alt="gallery.alt_filter" alt="SemiTech uhlíkový filter a ochranná maska">
+            <img src="img/galeria/semitech-trysky2.png" class="slide"
+              data-i18n-alt="gallery.alt_trysky" alt="SemiTech trysky">
+            <img src="img/galeria/semitech-trysky3.png" class="slide"
+              data-i18n-alt="gallery.alt_trysky" alt="SemiTech trysky">
+          </div>
+          <button class="slide-prev" data-i18n-aria="slide.prev" aria-label="Predchádzajúci obrázok">&#10094;</button>
+          <button class="slide-next" data-i18n-aria="slide.next" aria-label="Ďalší obrázok">&#10095;</button>
+          <div class="slide-dots"></div>
+        </div>
+      </section>
+      <section id="formular">
+        <h2 data-i18n="formular.heading">FORMULÁR</h2>
+        <form>
+          <label for="firma" data-i18n="formular.label_firma">Názov firmy</label>
+          <input type="text" id="firma" name="firma" data-i18n-placeholder="formular.placeholder_firma"
+            placeholder="Názov firmy" required>
+          <label for="email" data-i18n="formular.label_email">Email</label>
+          <input type="email" id="email" name="email" data-i18n-placeholder="formular.placeholder_email"
+            placeholder="Váš email" required>
+          <label for="produkt" data-i18n="formular.label_produkt">Názov produktu</label>
+          <input type="text" id="produkt" name="produkt" data-i18n-placeholder="formular.placeholder_produkt"
+            placeholder="napíšte názov produktu" required>
+          <label for="dotaz" data-i18n="formular.label_dotaz">Krátky dotaz</label>
+          <textarea id="dotaz" name="dotaz" rows="4" data-i18n-placeholder="formular.placeholder_dotaz"
+            placeholder="napíšte váš dotaz" required></textarea>
+          <button type="submit" data-i18n="formular.submit">Odoslať</button>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <p>Tel.+420 737 137 211
+          info@semitech.cz
+          www.semitech.cz</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    var SEMITECH_I18N = (function () {
+      var translations = {
+        "nav.home": { sk: "Home", cs: "Home", en: "Home" },
+        "nav.produkty": { sk: "Produkty", cs: "Produkty", en: "Products" },
+        "nav.akcie": { sk: "Akcie", cs: "Akce", en: "Promotions" },
+        "nav.kontakt": { sk: "Kontakt", cs: "Kontakt", en: "Contact" },
+
+        "banner.zariadenia": { sk: "Otryskávacie zariadenia", cs: "Otryskávací zařízení", en: "Sandblasting equipment" },
+        "banner.haly": { sk: "Otryskávacie haly a kabínky", cs: "Otryskávací haly a kabiny", en: "Sandblasting halls & cabins" },
+        "banner.abrazivo": { sk: "Abrazívo - abrazívne materiály", cs: "Abrazivo - abrazivní materiály", en: "Abrasives - abrasive materials" },
+        "banner.masky": { sk: "Ochranné masky a odevy", cs: "Ochranné masky a oděvy", en: "Protective masks & clothing" },
+
+        "galeria.heading": { sk: "Galéria", cs: "Galerie", en: "Gallery" },
+
+        "gallery.alt_zariadenie": {
+          sk: "SemiTech otryskávacie zariadenie s príslušenstvom",
+          cs: "SemiTech otryskávací zařízení s příslušenstvím",
+          en: "SemiTech blasting equipment with accessories"
+        },
+        "gallery.alt_trysky": {
+          sk: "SemiTech trysky",
+          cs: "SemiTech trysky",
+          en: "SemiTech nozzles"
+        },
+        "gallery.alt_nadoba": {
+          sk: "SemiTech tlaková nádoba na otryskávanie",
+          cs: "SemiTech tlaková nádoba na otryskávání",
+          en: "SemiTech blasting pressure vessel"
+        },
+        "gallery.alt_filter": {
+          sk: "SemiTech uhlíkový filter a ochranná maska",
+          cs: "SemiTech uhlíkový filtr a ochranná maska",
+          en: "SemiTech carbon filter and protective mask"
+        },
+
+        "slide.prev": { sk: "Predchádzajúci obrázok", cs: "Předchozí obrázek", en: "Previous image" },
+        "slide.next": { sk: "Ďalší obrázok", cs: "Další obrázek", en: "Next image" },
+        "slide.dot": { sk: "Obrázok", cs: "Obrázek", en: "Image" },
+
+        "onas.text": {
+          sk: "Firma Semi s.r.o. ponúka široký sortiment mobilných tlakových nádob pre otryskávanie, lakovacie stroje a zaridenia pre metalizáciu. V našej ponuke nájdete kompresory, spojky, hadice a ostratný potrebný materiál pre úpravu stlačeného vzduchu. Zabezpečujeme kompletné vybavanie pre pieskovačov, ochranu dýchacích ciest a hlavy. Uhlíkové filtre Clemco, masky Panorama zabezpečujú najvýšší komfort a ochranu pracovníka. Otryskávacie tlakové nádoby, hadice, ochranné masky, trysky a kožené overaly sú dodávané od renomovaných europských výrobcov. Našou snahou je dodávať pre našich zákazníkov kvalitné náhradné diely pre otryskávanie a lakovanie v dobrom pomere ceny k životnosti a technických parametrov a pomáhať znižovať výrobné náklady.",
+          cs: "Firma Semi s.r.o. nabízí široký sortiment mobilních tlakových nádob pro otryskávání, lakovací stroje a zařízení pro metalizaci. V naší nabídce najdete kompresory, spojky, hadice a další potřebný materiál pro úpravu stlačeného vzduchu. Zajišťujeme kompletní vybavení pro pískovače, ochranu dýchacích cest a hlavy. Uhlíkové filtry Clemco, masky Panorama zajišťují nejvyšší komfort a ochranu pracovníka. Otryskávací tlakové nádoby, hadice, ochranné masky, trysky a kožené overaly jsou dodávány od renomovaných evropských výrobců. Naší snahou je dodávat pro naše zákazníky kvalitní náhradní díly pro otryskávání a lakování v dobrém poměru ceny k životnosti a technických parametrů a pomáhat snižovat výrobní náklady.",
+          en: "Semi s.r.o. offers a wide range of mobile pressure vessels for abrasive blasting, painting equipment and metallizing systems. Our range includes compressors, couplings, hoses and other materials needed for compressed air treatment. We provide complete equipment for blasting operators, including respiratory and head protection. Clemco carbon filters and Panorama masks ensure maximum comfort and protection for the worker. Blasting pressure vessels, hoses, protective masks, nozzles and leather suits are supplied by renowned European manufacturers. We aim to supply our customers with quality spare parts for blasting and painting at a good ratio of price to durability and technical parameters, and to help reduce production costs."
+        },
+
+        "formular.heading": { sk: "FORMULÁR", cs: "FORMULÁŘ", en: "FORM" },
+        "formular.label_firma": { sk: "Názov firmy", cs: "Název firmy", en: "Company name" },
+        "formular.placeholder_firma": { sk: "Názov firmy", cs: "Název firmy", en: "Company name" },
+        "formular.label_email": { sk: "Email", cs: "E-mail", en: "Email" },
+        "formular.placeholder_email": { sk: "Váš email", cs: "Váš e-mail", en: "Your email" },
+        "formular.label_produkt": { sk: "Názov produktu", cs: "Název produktu", en: "Product name" },
+        "formular.placeholder_produkt": { sk: "napíšte názov produktu", cs: "napište název produktu", en: "enter product name" },
+        "formular.label_dotaz": { sk: "Krátky dotaz", cs: "Krátký dotaz", en: "Short inquiry" },
+        "formular.placeholder_dotaz": { sk: "napíšte váš dotaz", cs: "napište váš dotaz", en: "write your inquiry" },
+        "formular.submit": { sk: "Odoslať", cs: "Odeslat", en: "Submit" }
+      };
+
+      var current = localStorage.getItem("semitechLang") || "sk";
+
+      function t(key) {
+        var entry = translations[key];
+        if (!entry) return key;
+        return entry[current] || entry.sk;
+      }
+
+      function apply() {
+        document.documentElement.setAttribute("lang", current);
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          el.textContent = t(el.getAttribute("data-i18n"));
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+          el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+        });
+        document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+          el.setAttribute("alt", t(el.getAttribute("data-i18n-alt")));
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+          el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+        });
+        document.querySelectorAll(".slide-dots button").forEach(function (el, i) {
+          el.setAttribute("aria-label", t("slide.dot") + " " + (i + 1));
+        });
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === current);
+        });
+      }
+
+      function setLang(lang) {
+        current = lang;
+        localStorage.setItem("semitechLang", lang);
+        apply();
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLang(btn.getAttribute("data-lang"));
+        });
+      });
+
+      apply();
+
+      return { t: t, apply: apply, setLang: setLang };
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var slideshow = document.querySelector(".slideshow");
+      if (!slideshow) return;
+      var slides = slideshow.querySelectorAll(".slide");
+      var dotsWrap = slideshow.querySelector(".slide-dots");
+      var current = 0;
+      var timer;
+
+      slides.forEach(function (_, i) {
+        var dot = document.createElement("button");
+        if (i === 0) dot.classList.add("active");
+        dot.addEventListener("click", function () {
+          show(i);
+          resetTimer();
+        });
+        dotsWrap.appendChild(dot);
+      });
+      var dots = dotsWrap.querySelectorAll("button");
+      SEMITECH_I18N.apply();
+
+      function show(index) {
+        slides[current].classList.remove("active");
+        dots[current].classList.remove("active");
+        current = (index + slides.length) % slides.length;
+        slides[current].classList.add("active");
+        dots[current].classList.add("active");
+      }
+
+      function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(function () { show(current + 1); }, 5000);
+      }
+
+      slideshow.querySelector(".slide-next").addEventListener("click", function () {
+        show(current + 1);
+        resetTimer();
+      });
+      slideshow.querySelector(".slide-prev").addEventListener("click", function () {
+        show(current - 1);
+        resetTimer();
+      });
+
+      resetTimer();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var nav = document.querySelector("header nav");
+      if (!nav) return;
+      var toggle = nav.querySelector(".nav-toggle");
+
+      function closeNav() {
+        nav.classList.remove("nav-open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+
+      toggle.addEventListener("click", function () {
+        var isOpen = nav.classList.toggle("nav-open");
+        toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+
+      nav.querySelectorAll("ul a").forEach(function (link) {
+        link.addEventListener("click", closeNav);
+      });
+
+      document.addEventListener("click", function (event) {
+        if (!nav.contains(event.target)) closeNav();
+      });
+    })();
+  </script>
+
+</body>
+</html>
